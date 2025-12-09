@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from typing import Any
 
@@ -88,6 +89,8 @@ async def do_work(name: str) -> str:
 
 async def main():
     message = await do_work(name="World")
+    name = os.getenv("MY_NAME", "World")
+    print(f"Hello {name} from Python")
     return message
 
 
