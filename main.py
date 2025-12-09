@@ -1,6 +1,7 @@
 from datetime import datetime
 from typing import Any
 
+import anyio
 from fastapi import FastAPI
 from pydantic import BaseModel
 
@@ -78,6 +79,19 @@ print(say_hi())
 print(say_hi(""))
 print(say_hi("Mario"))
 print(get_full_name("john", "doe"))
+
+
+async def do_work(name: str) -> str:
+    await anyio.sleep(1)
+    return f"Hello, {name}"
+
+
+async def main():
+    message = await do_work(name="World")
+    return message
+
+
+result = anyio.run(main)
 
 
 class Item(BaseModel):
